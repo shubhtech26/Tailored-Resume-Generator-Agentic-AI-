@@ -1,0 +1,140 @@
+tasks:
+  analyze_resume:
+    description: |
+      Analyze the following base resume content. Extract each distinct role/experience and rewrite it
+      using the STAR method (Situation, Task, Action, Result). Ensure each story is concise and includes
+      measurable outcomes where possible. Avoid extra whitespace and fluff.
+
+      Personal Context (use for phrasing and factual grounding where relevant):
+      ---
+      {personal_context}
+      ---
+
+      Base Resume:
+      ---
+      {resume_text}
+      ---
+
+    expected_output: |
+      Return JSON with the shape:
+      {
+        "candidate": {
+          "name": string | null,
+          "headline": string | null,
+          "contact": string | null
+        },
+        "experiences": [
+          {
+            "title": string,
+            "company": string | null,
+            "location": string | null,
+            "dates": string | null,
+            "star": {
+              "situation": string,
+              "task": string,
+              "action": string,
+              "result": string
+            },
+            "keywords": [string]
+          }
+        ],
+        "skills": [string]
+      }
+
+  analyze_jd:
+    description: |
+      Analyze the following job description to extract the core responsibilities, required skills,
+      must-have keywords, tone, seniority signals, and recruiter expectations. Identify emphasis areas
+      to guide resume tailoring.
+
+      Job Description:
+      ---
+      {jd_text}
+      ---
+
+    expected_output: |
+      Return JSON with the shape:
+      {
+        "role_title": string | null,
+        "company": string | null,
+        "tone": string,
+        "responsibilities": [string],
+        "required_skills": [string],
+        "nice_to_have": [string],
+        "keywords": [string],
+        "recruiter_expectations": [string]
+      }
+
+  write_resume:
+    description: |
+      Using the STAR-structured experiences and JD insights, write a tailored resume in clean Markdown.
+      Constraints:
+      - Keep it concise, scannable, and ATS-friendly
+      - Use STAR for each experience (bulleted, 3-5 bullets max per role)
+      - Align to JD keywords naturally (no keyword stuffing)
+      - Avoid unnecessary whitespace
+      - Use consistent section headers: Summary, Skills, Experience, Education (if present)
+      - Preserve candidate name and contact if present; otherwise, include placeholders
+
+      Personal Context (use for phrasing and factual grounding where relevant):
+      ---
+      {personal_context}
+      ---
+
+      Inputs:
+      - STAR experiences JSON:
+      {star_json}
+
+      - JD insights JSON:
+      {jd_insights}
+
+    expected_output: |
+      A single Markdown document ONLY (no code fences) that includes:
+      - A header with candidate name and contact
+      - A one-paragraph summary aligned to the JD tone
+      - Skills section with prioritized JD-aligned skills
+      - Experience section where each role is STAR-formatted with strong verbs and measurable outcomes
+      - Education section if present in the resume data
+
+  refine_resume:
+    description: |
+      Refine the drafted tailored resume to ensure it meaningfully differs from the base resume and is
+      tightly aligned with the JD. Strictly enforce:
+      - Non-verbatim rewrites: no copy-paste from the base resume sentences
+      - Prioritize and integrate the top JD keywords naturally in Summary, Skills, and Experience
+      - Keyword gap: compare JD keywords with the draft; for any missing or weakly represented keywords,
+        add them naturally in appropriate bullets or skills (no stuffing). Prefer STAR bullets.
+      - Add/clarify measurable results where missing using the STAR data if available
+      - Remove duplicate bullets, filler words, and excessive whitespace
+      - Keep to 1 page if possible; compress verbose bullets
+
+      Inputs:
+      - Draft resume (Markdown):
+      {draft_md}
+
+      - JD insights JSON:
+      {jd_insights}
+
+      - Personal Context:
+      {personal_context}
+
+    expected_output: |
+      A single refined Markdown resume (no code fences) that is concise, JD-aligned, and linguistically
+      distinct from the base resume while preserving factual accuracy.
+
+  write_cover_letter:
+    description: |
+      Write a concise, conversational cover letter aligned to the JD. Reference 1-2 STAR achievements
+      where relevant. Keep it human, warm, and professional. 150-250 words.
+
+      Inputs:
+      - Candidate name (if available)
+      - JD insights JSON:
+      {jd_insights}
+
+    expected_output: |
+      A short plain-text cover letter (no Markdown headings) with:
+      - Greeting (try to infer company or role)
+      - 2 short paragraphs
+      - Brief closing and signature with candidate name
+

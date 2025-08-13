@@ -1,0 +1,36 @@
+# Common tech keywords; extend freely. Used to scan JDs and resumes.
+python
+java
+c++
+javascript
+typescript
+react
+next.js
+node.js
+express.js
+postgresql
+mysql
+mongodb
+redis
+kafka
+aws
+azure
+gcp
+lambda
+api gateway
+kubernetes
+docker
+ci/cd
+jenkins
+git
+github actions
+flutter
+riverpod
+stripe
+figma
+ollama
+streamlit
+crewai
+rag
+star method
+

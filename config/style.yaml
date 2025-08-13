@@ -1,0 +1,15 @@
+role: ""
+tone: "concise, confident, metrics-driven"
+must_have_keywords: []  # e.g., ["LLM Ops", "CrewAI", "Streamlit", "ATS", "STAR"]
+banned_phrases: []      # e.g., ["responsible for", "helped with"]
+preferred_verbs: []     # e.g., ["Led", "Built", "Optimized", "Shipped"]
+bullet_limits:
+  per_experience_max: 5
+  per_experience_min: 3
+projects_notes: |
+  # Optional instructions to rename/reorder projects and focus areas.
+  # Example:
+  # - Rename "Capstone Project" to "Agentic Resume Tailor"
+  # - Prioritize CrewAI + RAG project; add measurable outcomes (speed/accuracy).
+
+
